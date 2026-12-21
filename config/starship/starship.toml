@@ -1,8 +1,7 @@
 add_newline = false
 
 format = """\
-${env_var.VIRTUAL_ENV}\
-${custom.cloud_default}\
+$character\
 $directory\
 $git_branch\
 """
@@ -10,16 +9,6 @@ $git_branch\
 right_format = """\
 $cmd_duration\
 """
-
-[env_var.VIRTUAL_ENV]
-variable = "VIRTUAL_ENV"
-symbol = "☁"
-format = "[$symbol](bold bright-blue)  "
-
-[custom.cloud_default]
-when = '[ -z "$VIRTUAL_ENV" ]'
-command = 'printf "☁"'
-format = "[$output](bold cyan)  "
 
 [directory]
 format = "[$read_only]($read_only_style)[$repo_root]($repo_root_style)[$path](bold green) "
@@ -32,7 +21,9 @@ symbol = ""
 format = "[\\[](bold green)[$branch](bold cyan)[\\]](bold green) "
 
 [character]
-disabled = true
+format = "$symbol  "
+success_symbol = "[☁](bold cyan)"
+error_symbol = "[☁](bold red)"
 
 [cmd_duration]
 disabled = false
