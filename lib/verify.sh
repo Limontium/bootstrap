@@ -15,7 +15,6 @@ verify_installation() {
         zsh \
         lazygit \
         yazi \
-        posting \
         zoxide \
         eza \
         btop \

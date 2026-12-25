@@ -137,9 +137,24 @@ if (( $+commands[zoxide] )); then
     eval "$(zoxide init zsh --cmd cd)"
 fi
 
-if (( $+commands[starship] )); then
-    eval "$(starship init zsh)"
-fi
+# ---------------------------------------------------------
+# Prompt
+# ---------------------------------------------------------
+
+autoload -Uz add-zsh-hook vcs_info
+
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' formats '%b'
+zstyle ':vcs_info:git:*' actionformats '%b'
+
+update_prompt_branch() {
+    vcs_info
+    psvar[1]=$vcs_info_msg_0_
+}
+
+add-zsh-hook precmd update_prompt_branch
+PROMPT='%B%(?.%F{white}.%F{red})☁%f%b  %B%F{green}%1~%f%b %1(V|%B%F{green}[%F{cyan}%1v%F{green}]%f%b |)'
+RPROMPT=''
 
 # ---------------------------------------------------------
 # General aliases
